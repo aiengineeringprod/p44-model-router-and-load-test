@@ -1,0 +1,58 @@
+{
+  "schema_version": "p44.loadtest.v1",
+  "id": "44200d7a-04c8-4f05-922b-6e2f1c584063",
+  "scenario": {
+    "name": "routing-mix-v1",
+    "description": "Mixed routing workload: 40% balanced, 20% each cost, latency and capability, 30% of requests require JSON output, and about 10% of requests inject a primary-attempt failure.",
+    "concurrency": 32,
+    "requests": 500,
+    "seed": 7,
+    "strategy_mix": {
+      "balanced": 0.4,
+      "cost": 0.2,
+      "latency": 0.2,
+      "capability": 0.2
+    },
+    "injection_mix": {
+      "none": 0.9,
+      "primary_error": 0.05,
+      "primary_rate_limit": 0.03,
+      "primary_timeout": 0.02
+    },
+    "mode": "http"
+  },
+  "environment": {
+    "hardware": "arm64, 14 logical CPUs",
+    "python": "3.14.7",
+    "platform": "macOS-27.2.1"
+  },
+  "started_at": "2026-12-03T12:15:20.674542Z",
+  "finished_at": "2026-12-03T12:15:25.514109Z",
+  "duration_s": 4.84,
+  "total": 500,
+  "succeeded": 497,
+  "failed": 0,
+  "unknown_outcome": 3,
+  "error_rate": 0.006,
+  "throughput_rps": 103.315,
+  "latency_ms": {
+    "p50_ms": 133.717,
+    "p95_ms": 912.445,
+    "p99_ms": 929.005,
+    "mean_ms": 262.067,
+    "min_ms": 7.645,
+    "max_ms": 970.538
+  },
+  "by_strategy": {
+    "cost": 94,
+    "balanced": 220,
+    "latency": 99,
+    "capability": 87
+  },
+  "by_model": {
+    "fx-fast-json": 259,
+    "fx-economy-mini": 62,
+    "fx-premium-reasoner": 80,
+    "fx-standard-json": 99
+  }
+}
