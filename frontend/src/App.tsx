@@ -8,6 +8,8 @@ import type { LucideIcon } from "lucide-react";
 import Knowledge, { Architecture } from "./Knowledge";
 import LoadTestChart, { ThroughputTile } from "./LoadTestChart";
 import Quiz from "./Quiz";
+import BookLink from "./BookLink";
+import { QrCode } from "lucide-react";
 import RoutingDecision from "./RoutingDecision";
 import { formatMs, formatUsd, statusLabel } from "./format";
 import type {
@@ -15,7 +17,7 @@ import type {
   Scenario, Session, Strategy, TaxonomyEntry, Tier,
 } from "./types";
 
-const knowledgePages = ["About this Project", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
+const knowledgePages = ["About this Project", "From the Book", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
 const workspacePages = ["Route Workbench", "Load Test Lab"];
 const strategies: Strategy[] = ["balanced", "cost", "latency", "capability"];
 const tiers: Tier[] = ["economy", "standard", "premium"];
@@ -184,9 +186,9 @@ export default function App() {
       <div className="project-switch"><span className="project-icon">44</span><div>Model Router<small>Volume 05 / Project 44</small></div><ChevronRight size={15} /></div>
       <nav aria-label="Main navigation">
         <span className="nav-label">WORKSPACE</span>
-        {workspacePages.map((label, index) => nav(label, [Route, Gauge][index]))}
+        {workspacePages.map((label, index) => nav(label, [Route, QrCode, Gauge][index]))}
         <span className="nav-label knowledge-label"><BookOpen size={13} /> KNOWLEDGE BASE</span>
-        {knowledgePages.map((label, index) => nav(label, [Info, Code2, Layers, BookOpen, Braces][index], true))}
+        {knowledgePages.map((label, index) => nav(label, [Info, QrCode, Code2, Layers, BookOpen, Braces][index], true))}
       </nav>
       <div className="sidebar-bottom">
         {nav("Check My Understanding", CircleHelp)}
@@ -337,8 +339,9 @@ export default function App() {
           </div>
         </section>}
 
-        {knowledgePages.filter((label) => label !== "API Explorer").includes(page) &&
+        {knowledgePages.filter((label) => label !== "API Explorer" && label !== "From the Book").includes(page) &&
           <Knowledge page={page} module={module} setModule={setModule} source={source} />}
+        {page === "From the Book" && <BookLink />}
         {page === "Check My Understanding" && <Quiz />}
         <footer><span>P44 / Model Router and Load Test</span><span>Fixture endpoints by default. Live Azure not verified. Learning project.</span></footer>
       </main>
