@@ -14,9 +14,8 @@ open http://127.0.0.1:5244                         # paste P44_API_KEY into Conn
 Compose publishes only the UI on `127.0.0.1:5244`. The API and PostgreSQL stay inside the Compose network.
 The UI proxies `/api`, `/health`, `/openapi.json` and `/docs` to the API.
 
-> **Status:** the Docker engine did not respond during verification (`docker info` returned an error),
-> so `docker compose config` and `docker compose up --build -d` were **not run**. The stack was verified
-> natively instead, as described under "Local run without Docker". See `docs/verification.md`.
+> **Verification status:** current fixture container evidence and its limits are in
+> [docs/verification.md](docs/verification.md). The earlier native run remains historical evidence.
 
 Stop with `docker compose down`. Add `-v` to delete the database volume.
 
@@ -161,7 +160,7 @@ share one report schema. Percentiles are nearest-rank over the measured samples.
 
 ## Known limitations and deferred controls
 
-- Compose was not run (Docker engine unresponsive). The Azure Bicep template was not compiled or deployed.
+- Current fixture Compose evidence is in [docs/verification.md](docs/verification.md). The Azure Bicep template was not compiled or deployed; clean-checkout and hosted CI remain unverified.
 - Live Azure OpenAI was not verified. The fixture endpoints are deterministic and their prices are illustrative.
 - Fault injection applies only to fixture endpoints. Azure entries ignore the `scenario` field.
 - Traces are emitted with OpenTelemetry but no collector was run, so trace queries were not verified.
@@ -194,12 +193,12 @@ The [Compose CI workflow](.github/workflows/compose-ci.yml) runs on pull request
 pushes to `main`/`master`, and manual dispatch. It builds images, executes backend
 and frontend tests, starts a fresh fixture stack, and checks readiness, OpenAPI
 and Swagger through the UI proxy.
-Browser scenarios are not part of this project's baseline CI gate.
+This project also runs Playwright scenarios; install frontend dependencies and Chromium before running locally.
 
 Run the same checks from this project directory:
 
 ```bash
-python3 .github/scripts/compose_ci.py --project-id p44
+python3 .github/scripts/compose_ci.py --project-id p44 --browser
 ```
 
 CI generates temporary credentials from `.env.example`; it does not read or

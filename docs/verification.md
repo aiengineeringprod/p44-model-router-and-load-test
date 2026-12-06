@@ -1,5 +1,29 @@
 # Verification
 
+## Current fixture container release (2026-12-06)
+
+The isolated Compose runner passed configuration, image builds, service readiness,
+HTTP/OpenAPI/Swagger smoke checks, **84 backend, 13 frontend and 4 browser tests**,
+with no skips and successful owned-stack cleanup. Seven working README-linked
+captures were refreshed. Browser tests check routing evidence, a fixture load
+report for **50 requests at concurrency 4**, percentile/throughput presentation,
+live source/API content, quiz grading and the existing 2px mobile overflow limit.
+
+Evidence: [`results.json`](../../../quality/ci-checks/p44-browser-release/results.json).
+Repeat from the project root:
+
+```bash
+python3 .github/scripts/compose_ci.py --project-id p44 --browser
+```
+
+This is source-fingerprinted fixture worktree evidence using temporary credentials
+and databases. The small fixture sample is not a production capacity or latency
+claim. Clean-checkout reproduction, hosted Actions, live Azure model routing,
+collector delivery and independent acceptance remain unverified. Existing
+databases were preserved.
+
+## Historical native verification
+
 Verified on macOS (Darwin 27.2, Apple M4 Pro, 14 logical CPUs, 24 GB RAM) with Python 3.14.7, Node 26, native
 PostgreSQL 17 on TCP 55468, uvicorn (one worker) on 127.0.0.1:8244 and the Vite preview server on 127.0.0.1:5244.
 
